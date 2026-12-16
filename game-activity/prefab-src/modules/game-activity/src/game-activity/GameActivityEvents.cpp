@@ -131,9 +131,9 @@ static struct {
 } gMotionEventClassInfo;
 
 extern "C" void GameActivityMotionEvent_destroy(GameActivityMotionEvent* c_event) {
-    delete c_event->historicalAxisValues;
-    delete c_event->historicalEventTimesMillis;
-    delete c_event->historicalEventTimesNanos;
+    delete[] c_event->historicalAxisValues;
+    delete[] c_event->historicalEventTimesMillis;
+    delete[] c_event->historicalEventTimesNanos;
 }
 
 static void initMotionEvents(JNIEnv* env) {
