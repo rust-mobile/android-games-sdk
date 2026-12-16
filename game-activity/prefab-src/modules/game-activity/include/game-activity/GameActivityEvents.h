@@ -173,6 +173,7 @@ typedef struct GameActivityMotionEvent {
     int32_t source;
     int32_t action;
 
+    // Milliseconds since boot, excluding deep sleep, as in Java MotionEvent.
     int64_t eventTime;
     int64_t downTime;
 
@@ -195,6 +196,14 @@ typedef struct GameActivityMotionEvent {
     float precisionX;
     float precisionY;
 } GameActivityMotionEvent;
+
+/**
+ * Return the event time and gesture start time in the same nanosecond time
+ * base as historicalEventTimesNanos and GameActivityKeyEvent. Both values
+ * have millisecond precision.
+ */
+int64_t GameActivityMotionEvent_getEventTimeNanos(const GameActivityMotionEvent* event);
+int64_t GameActivityMotionEvent_getDownTimeNanos(const GameActivityMotionEvent* event);
 
 float GameActivityMotionEvent_getHistoricalAxisValue(const GameActivityMotionEvent* event, int axis,
                                                      int pointerIndex, int historyPos);
