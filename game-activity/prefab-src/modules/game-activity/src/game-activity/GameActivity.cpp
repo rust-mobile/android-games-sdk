@@ -331,10 +331,11 @@ extern "C" void GameActivity_finish(GameActivity* activity) {
     write_work(code->mainWorkWrite, CMD_FINISH, 0);
 }
 
-extern "C" void GameActivity_setWindowFlags(GameActivity* activity, uint32_t values,
-                                            uint32_t mask) {
+extern "C" void GameActivity_setWindowFlags(GameActivity* activity, uint32_t addFlags,
+                                            uint32_t removeFlags) {
     NativeCode* code = static_cast<NativeCode*>(activity);
-    write_work(code->mainWorkWrite, CMD_SET_WINDOW_FLAGS, values, mask);
+    // Window.setFlags takes the desired values and a mask of all bits to change.
+    write_work(code->mainWorkWrite, CMD_SET_WINDOW_FLAGS, addFlags, addFlags | removeFlags);
 }
 
 extern "C" void GameActivity_showSoftInput(GameActivity* activity, uint32_t flags) {

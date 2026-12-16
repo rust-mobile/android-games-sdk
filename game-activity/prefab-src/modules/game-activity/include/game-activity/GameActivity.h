@@ -513,14 +513,13 @@ enum GameActivitySetWindowFlags : uint32_t {
 };
 
 /**
- * Change the window flags of the given activity.  Calls getWindow().setFlags()
- * of the given activity.
- * Note that some flags must be set before the window decoration is created,
- * see
+ * Set the bits in addFlags and clear those in removeFlags. All other
+ * window flags are preserved. If a flag appears in both sets, it is set.
+ *
+ * This function may be called from any thread. The change is posted to
+ * the main thread. Some flags must be set before window decoration is
+ * created. See
  * https://developer.android.com/reference/android/view/Window#setFlags(int,%20int).
- * Note also that this method can be called from
- * *any* thread; it will send a message to the main thread of the process
- * where the Java finish call will take place.
  */
 void GameActivity_setWindowFlags(GameActivity* activity, uint32_t addFlags, uint32_t removeFlags);
 
