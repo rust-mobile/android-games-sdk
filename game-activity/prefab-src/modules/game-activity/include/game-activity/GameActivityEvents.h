@@ -150,13 +150,16 @@ inline float GameActivityPointerAxes_getOrientation(const GameActivityPointerAxe
 }
 
 /**
- * The maximum number of pointers returned inside a motion event.
+ * Match Android's MAX_POINTERS so the action index and the pointer array
+ * describe the same event, even when more than eight fingers are down.
+ * Any override changes the layout of GameActivityMotionEvent and must be
+ * identical in the library, the native app glue and the application.
  */
 #if (defined GAMEACTIVITY_MAX_NUM_POINTERS_IN_MOTION_EVENT_OVERRIDE)
 #define GAMEACTIVITY_MAX_NUM_POINTERS_IN_MOTION_EVENT \
     GAMEACTIVITY_MAX_NUM_POINTERS_IN_MOTION_EVENT_OVERRIDE
 #else
-#define GAMEACTIVITY_MAX_NUM_POINTERS_IN_MOTION_EVENT 8
+#define GAMEACTIVITY_MAX_NUM_POINTERS_IN_MOTION_EVENT 16
 #endif
 
 /**
