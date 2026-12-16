@@ -28,6 +28,7 @@
 #define ANDROID_GAME_SDK_GAME_ACTIVITY_H
 
 #include <android/asset_manager.h>
+#include <android/configuration.h>
 #include <android/input.h>
 #include <android/native_window.h>
 #include <android/rect.h>
@@ -235,8 +236,8 @@ typedef struct GameActivityCallbacks {
     void (*onNativeWindowDestroyed)(GameActivity* activity, ANativeWindow* window);
 
     /**
-     * The current device AConfiguration has changed. The new configuration can
-     * be retrieved from assetManager.
+     * The activity configuration has changed. Use GameActivity_getConfiguration
+     * to copy the latest configuration.
      */
     void (*onConfigurationChanged)(GameActivity* activity);
 
@@ -627,6 +628,12 @@ bool GameActivity_isSoftwareKeyboardVisible(GameActivity* activity);
 void GameActivity_setImeEditorInfo(GameActivity* activity, enum GameTextInputType inputType,
                                    enum GameTextInputActionType actionId,
                                    enum GameTextInputImeOptions imeOptions);
+
+/**
+ * Copy the current activity configuration into a caller-owned AConfiguration.
+ * This function may be called from any thread.
+ */
+void GameActivity_getConfiguration(GameActivity* activity, AConfiguration* outConfig);
 
 /**
  * These are getters for Configuration class members. They may be called from
